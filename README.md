@@ -42,7 +42,7 @@ I enjoy building systems from first principles: a web server on raw sockets, a r
 ### Activity
 
 <p align="center">
-  <img src="./profile/stats.png" height="170" alt="GitHub stats">
+  <img src="./profile/stats.png" height="160" alt="GitHub stats">
   &nbsp;
-  <img src="./profile/top-langs.png" height="170" alt="Top languages">
+  <img src="./profile/top-langs.png" height="160" alt="Top languages">
 </p>

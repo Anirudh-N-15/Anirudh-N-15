@@ -22,7 +22,7 @@ env:
   # Solid dark card with a subtle border: reads well on light and dark themes.
   BASE: bg_color=0d1117&border_color=30363d&border_radius=12&title_color=e6edf3&text_color=c9d1d9&icon_color=58a6ff&ring_color=58a6ff&disable_animations=true
   STATS: show_icons=true&hide=prs&include_all_commits=true&custom_title=GitHub%20Stats
-  LANGS: layout=compact&langs_count=6
+  LANGS: layout=compact&langs_count=6&card_width=350
 
 jobs:
   cards:
