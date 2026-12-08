@@ -41,13 +41,8 @@ I enjoy building systems from first principles: a web server on raw sockets, a r
 
 ### Activity
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
-    <img height="165" src="./profile/stats-light.svg" alt="GitHub stats">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
-    <img height="165" src="./profile/top-langs-light.svg" alt="Top languages">
-  </picture>
+<p align="center">
+  <img src="./profile/stats.png" height="180" alt="GitHub stats">
+  &nbsp;
+  <img src="./profile/top-langs.png" height="180" alt="Top languages">
 </p>
