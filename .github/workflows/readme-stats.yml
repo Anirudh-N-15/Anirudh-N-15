@@ -1,7 +1,8 @@
 name: Readme Stats
 
-# Generates the GitHub stats + top-languages cards as SVGs inside this repo.
-# Replaces the public github-readme-stats.vercel.app instance, which is paused.
+# Generates the stats + top-languages cards (light and dark variants) as SVGs
+# inside this repo. Replaces the public github-readme-stats.vercel.app
+# instance, which is paused.
 
 on:
   schedule:
@@ -18,6 +19,14 @@ concurrency:
   group: readme-stats
   cancel-in-progress: true
 
+env:
+  # Shared look: transparent background, no border, no title.
+  BASE: hide_border=true&bg_color=00000000
+  STATS: show_icons=true&hide_title=true&hide=prs&include_all_commits=true
+  LANGS: layout=compact&hide_title=false&langs_count=6
+  LIGHT: title_color=1f2328&text_color=57606a&icon_color=0969da&ring_color=0969da
+  DARK: title_color=e6edf3&text_color=8b949e&icon_color=58a6ff&ring_color=58a6ff
+
 jobs:
   cards:
     runs-on: ubuntu-latest
@@ -26,21 +35,39 @@ jobs:
 
       # GITHUB_TOKEN = public repos only. To include private contributions,
       # create a PAT (scopes: repo, read:user), store it as a secret and use it here.
-      - name: Stats card
+      - name: Stats (light)
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_title=true&hide=prs&theme=radical
-          path: profile/stats.svg
+          options: username=${{ github.repository_owner }}&${{ env.BASE }}&${{ env.STATS }}&${{ env.LIGHT }}
+          path: profile/stats-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
 
-      - name: Top languages card
+      - name: Stats (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&${{ env.BASE }}&${{ env.STATS }}&${{ env.DARK }}
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Top languages (light)
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&theme=radical
-          path: profile/top-langs.svg
+          options: username=${{ github.repository_owner }}&${{ env.BASE }}&${{ env.LANGS }}&${{ env.LIGHT }}
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Top languages (dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&${{ env.BASE }}&${{ env.LANGS }}&${{ env.DARK }}
+          path: profile/top-langs-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
 
