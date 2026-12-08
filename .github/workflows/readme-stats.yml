@@ -9,7 +9,7 @@ on:
     - cron: "17 3 * * *" # daily
   workflow_dispatch:
   push:
-    paths: [".github/workflows/readme-stats.yml"]
+    paths: [".github/workflows/readme-stats.yml", ".github/scripts/render-cards.mjs"]
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ env:
   # Solid dark card with a subtle border: reads well on light and dark themes.
   BASE: bg_color=0d1117&border_color=30363d&border_radius=12&title_color=e6edf3&text_color=c9d1d9&icon_color=58a6ff&ring_color=58a6ff&disable_animations=true
   STATS: show_icons=true&hide=prs&include_all_commits=true&custom_title=GitHub%20Stats
-  LANGS: layout=compact&langs_count=8
+  LANGS: layout=compact&langs_count=6
 
 jobs:
   cards:
@@ -30,8 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install SVG renderer and fonts
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-ubuntu
+      - name: Install fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-ubuntu
 
       # GITHUB_TOKEN = public repos only. To include private contributions,
       # create a PAT (scopes: repo, read:user), store it as a secret and use it here.
@@ -53,14 +53,21 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
 
-      - name: Convert to PNG (2x for sharpness)
+      # Screenshot the SVGs in headless Chrome (preinstalled on the runner)
+      # at 2x, so CSS renders exactly as in a browser.
+      - name: Convert to PNG
         run: |
-          mkdir -p profile
+          mkdir -p profile "$RUNNER_TEMP/render"
           rm -f profile/*.svg
-          for c in stats top-langs; do
-            rsvg-convert -z 2 .cards/$c.svg -o profile/$c.png
-          done
-          file profile/*.png
+          cp .github/scripts/render-cards.mjs "$RUNNER_TEMP/render/"
+          cd "$RUNNER_TEMP/render"
+          npm init -y >/dev/null
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent playwright-core
+          W="$GITHUB_WORKSPACE"
+          node render-cards.mjs \
+            "$W/.cards/stats.svg" "$W/profile/stats.png" \
+            "$W/.cards/top-langs.svg" "$W/profile/top-langs.png"
+          file "$W"/profile/*.png
 
       - name: Commit cards
         run: |
